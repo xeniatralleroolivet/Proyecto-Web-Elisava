@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Portfolio de Xenia Trallero Olivet. Diseño de objetos y espacios: Fabra y Coats, Casetas del Garraf, Andamix, Zócalo y rediseño de un yate.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Xenia Trallero Olivet — Portfolio">
+  <meta property="og:description" content="Diseño de objetos, espacios y experiencias.">
+  <title>Xenia Trallero Olivet — Portfolio</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #fff; }
+    #portfolio { display: block; width: 100%; height: 100vh; height: 100dvh; border: 0; background: #fff; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  </style>
+</head>
+<body>
+  <h1 class="sr-only">Xenia Trallero Olivet — Portfolio de diseño</h1>
+  <p class="sr-only">Portfolio de diseño de objetos y espacios. Proyectos: Fabra y Coats, Casetas del Garraf, Andamix, Zócalo y Yate.</p>
+  <iframe id="portfolio" title="Portfolio interactivo de Xenia Trallero Olivet" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <noscript>
+    <p>Para ver este portfolio interactivo, activa JavaScript o
+      <a href="https://www.figma.com/proto/82Q9x3WAWziIZnVUzSOrR3/Portfolio_Xenia-Trallero-Olivet?node-id=1-2&amp;starting-point-node-id=1%3A2&amp;scaling=fit-width">abre la versión web en Figma</a>.
+    </p>
+  </noscript>
+  <script>
+    (() => {
+      const file = '82Q9x3WAWziIZnVUzSOrR3';
+      const desktop = '1:2';
+      const mobile = '168:353';
+      const iframe = document.getElementById('portfolio');
+      const breakpoint = window.matchMedia('(max-width: 700px)');
+      let active = '';
+      function render() {
+        const node = breakpoint.matches ? mobile : desktop;
+        if (node === active) return;
+        active = node;
+        const params = new URLSearchParams({
+          'embed-host': 'xenia-portfolio-github-pages',
+          'node-id': node.replace(':', '-'),
+          'starting-point-node-id': node,
+          'scaling': 'fit-width',
+          'content-scaling': 'fixed',
+          'device-frame': 'false',
+          'footer': 'false',
+          'viewport-controls': 'false',
+          'hotspot-hints': 'false',
+          'show-proto-sidebar': 'false'
+        });
+        iframe.src = 'https://embed.figma.com/proto/' + file + '/Portfolio_Xenia-Trallero-Olivet?' + params.toString();
+      }
+      render();
+      if (breakpoint.addEventListener) breakpoint.addEventListener('change', render);
+      else breakpoint.addListener(render);
+    })();
+  </script>
+</body>
+</html>
