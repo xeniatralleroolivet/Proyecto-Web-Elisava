@@ -630,7 +630,39 @@ body .topbar a.wordmark,body .topbar a.wordmark span{font-family:Handwriting,var
  #decision .chapter-title br:last-of-type{display:block}
  #decision .chapter-title .stroke{margin:0 0 0 .45em}
 }
-</style><style>@media(min-width:901px){#cierre .hero-title{transform:translateY(-4vh)}}#cierre .mono{text-transform:none;text-wrap:balance;font-size:min(48pt,4.7vw,7.3vh)!important}@media(max-width:900px) and (orientation:portrait){#cierre .mono{font-size:6.2vw!important}}</style></head>
+</style><style>@media(min-width:901px){#cierre .hero-title{transform:translateY(-4vh)}}#cierre .mono{text-transform:none;text-wrap:balance;font-size:min(48pt,4.7vw,7.3vh)!important}@media(max-width:900px) and (orientation:portrait){#cierre .mono{font-size:6.2vw!important}}</style><style>
+#archivo .archivo-heading .chapter-aside{justify-self:start;margin-inline:0 auto;text-align:left}
+#archivo .themes{padding:0;margin:0;border:0;min-width:0}
+#archivo .themes legend{font-size:8pt;text-transform:uppercase;padding:0}
+#archivo .themes div{display:flex;flex-wrap:wrap;gap:0 1.2em}
+#archivo .themes label{display:flex;align-items:center;gap:7px;min-height:36px;font-size:12pt!important;font-weight:300!important;text-transform:none;cursor:pointer}
+#archivo .themes input{width:17px;height:17px;accent-color:var(--tone);margin:0;cursor:pointer}
+body #ondas .map-info p,body #ondas .map-info .map-key,#ondas .map-info .map-key *{font-size:10pt!important;line-height:1.35}
+#ondas .map-info{width:90vw;display:grid;gap:8px}
+#ondas .map-info p{margin:0;max-width:none;text-wrap:balance}
+#ondas .map-info .map-key{justify-content:center;max-width:none}
+@media(min-width:901px){
+ #inicio{justify-content:flex-start;padding-bottom:70px} #inicio .hero-title{margin-top:clamp(10px,calc(12vh - 66px),60px)} #inicio .hero-bottom{margin-top:calc(3.2vh + 24px);align-items:flex-start} #inicio .scroll-marker{position:absolute;right:0;bottom:0}
+ #cierre .rings canvas:first-child{inset:auto 30% 13% auto;width:min(15vw,19vh)}
+ #cierre .rings canvas:nth-child(2){inset:40% 7% auto auto;width:min(16vw,24vh)}
+ #registro .spread{grid-template-rows:auto auto minmax(270px,1fr);padding-bottom:max(72px,10vh)!important}
+ #registro #runCalendar{align-self:stretch;grid-template-rows:repeat(2,1fr)}
+ #registro .run-month{display:grid;grid-template-rows:26px 1fr;min-height:0}
+ #registro .run-days{grid-template-rows:repeat(7,minmax(0,1fr));container-type:size}
+ #registro .run-days .cell{width:min(100%,calc((100cqh - 12px)/7));height:auto}
+ #registro .run-detail{align-self:stretch;display:flex;gap:0;flex-direction:column}
+ #registro .run-detail>div:last-child{display:flex;flex-direction:column;flex:1}
+ #registro .run-detail .scratch-board{height:0;flex:1}
+}
+@media(min-width:1200px){
+ #ondas .map-info{grid-template-columns:1fr auto 1fr;align-items:center;gap:1vw}
+ #ondas .map-info .map-key{gap:7px 12px}
+}
+@media(max-width:900px){
+ #cierre .rings canvas:first-child{inset:auto 23% 13% auto;width:17vw}
+ #cierre .rings canvas:nth-child(2){inset:auto 6% 25% auto;width:16vw}
+}
+</style></head>
 <body>
   <div id="progress" aria-hidden="true"></div>
   <header class="topbar">
@@ -664,8 +696,8 @@ body .topbar a.wordmark,body .topbar a.wordmark span{font-family:Handwriting,var
 <div class="map-intro"><h2 class="chapter-title"><span class="pen">OCHO MESES</span><br><span class="blue"><span class="pen">A MI RITMO.</span></span></h2>
 <p class="map-sub">45 salidas · 264,49 km · 25 semanas activas</p></div>
 </div>
-<div class="map-info"><p>De izquierda a derecha, del 01 al 45. Los puntos negros separan las semanas activas. <br>El tamaño de cada círculo indica la distancia y el color, el ritmo medio.</p>
-<div class="map-key" aria-label="Ritmo medio en minutos por kilómetro"><b>MIN/KM</b></div><p class="map-hint">Pasa el cursor o toca un círculo para ver el entrenamiento.</p></div>
+<div class="map-info"><p>De izquierda a derecha, del 01 al 45. Los puntos negros separan las semanas activas.</p>
+<div class="map-key" aria-label="Ritmo medio en minutos por kilómetro"><b>MIN/KM</b></div></div>
 <div class="map-field"><div class="stamps"></div></div>
 </section><section id="tesis" class="chapter thesis page-pad" data-chapter>
     
@@ -723,10 +755,7 @@ body .topbar a.wordmark,body .topbar a.wordmark span{font-family:Handwriting,var
             <textarea id="storyInput" maxlength="500" placeholder="Estuve a punto de publicarlo, pero…" required></textarea>
             <span class="tiny">Hasta 500 caracteres. Evita nombres y datos personales.</span>
           </div>
-          <div class="form-row">
-            <label for="reasonSelect">¿Con qué tema lo relacionas?</label>
-            <select id="reasonSelect" required><option value="">Elige un tema</option><option>Presión</option><option>Motivación</option><option>Privacidad</option><option>Reconocimiento</option></select>
-          </div>
+          <fieldset class="themes"><legend>¿Con qué tema lo relacionas?</legend><div><label data-topic="Presión"><input type="radio" name="tema" required value="Presión">Presión</label><label data-topic="Motivación"><input type="radio" name="tema" required value="Motivación">Motivación</label><label data-topic="Privacidad"><input type="radio" name="tema" required value="Privacidad">Privacidad</label><label data-topic="Reconocimiento"><input type="radio" name="tema" required value="Reconocimiento">Reconocimiento</label></div></fieldset>
           <label class="checkline"><input type="checkbox" id="consentCheck" required><span>Quiero que mi testimonio aparezca sin mi nombre en el mapa de este navegador.</span></label>
           <button class="big-action" type="submit"><span>AÑADIR MI TESTIMONIO AL MAPA</span><span>→</span></button>
           <div class="form-message" id="archiveMessage" role="status"></div>
@@ -1551,7 +1580,7 @@ refresh();if(location.hash)go(document.getElementById(location.hash.slice(1)),tr
   scratchCanvas.addEventListener('pointerdown',e=>{if(scratchBoard.classList.contains('revealed'))return;pressed=true;scratchCanvas.setPointerCapture(e.pointerId);const p=coord(e);lastX=p.x;lastY=p.y;eraseTo(p.x,p.y)});
   scratchCanvas.addEventListener('pointermove',e=>{if(!pressed)return;const p=coord(e);eraseTo(p.x,p.y)});
   ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>scratchCanvas.addEventListener(ev,()=>{if(pressed)checkScratchCoverage();pressed=false}));
-  $('#resetScratch').addEventListener('click',resetScratch);$('#revealScratch').addEventListener('click',revealScratch);let lastWidth=0;if('ResizeObserver' in window){const rs=new ResizeObserver(()=>{const w=scratchBoard.clientWidth+'x'+scratchBoard.clientHeight;if(w!==lastWidth){lastWidth=w;resetScratch()}});rs.observe(scratchBoard)}
+  $('#resetScratch').addEventListener('click',resetScratch);$('#revealScratch').addEventListener('click',revealScratch);let lastWidth=0;if('ResizeObserver' in window){const rs=new ResizeObserver(()=>{const w=scratchBoard.clientWidth+'x'+scratchBoard.clientHeight;if(w!==lastWidth){lastWidth=w;if(!scratchBoard.classList.contains("revealed"))resetScratch()}});rs.observe(scratchBoard)}
 
   // Experiencia secuencial de publicación. Ninguna respuesta sale del navegador.
   (function(){
@@ -1951,7 +1980,7 @@ window.addEventListener('resize',()=>{fitThreadCanvas();drawWeb(performance.now(
   archiveForm.addEventListener('submit',event=>{
     event.preventDefault();
     const text=storyInput.value.trim();
-    const reason=$('#reasonSelect').value;
+    const reason=new FormData(archiveForm).get('tema');
     if(!text){archiveMessage.textContent='Escribe tu testimonio antes de añadirlo.';return}
     if(!reason){archiveMessage.textContent='Elige un tema para darle color a tu círculo.';return}
     if(!$('#consentCheck').checked){archiveMessage.textContent='Confirma que quieres añadir tu texto al mapa de este navegador.';return}
