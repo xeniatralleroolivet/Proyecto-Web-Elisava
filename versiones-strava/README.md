@@ -2,9 +2,9 @@
 
 **Xènia Trallero Olivet · Elisava**
 
-[Ver la versión actualizada](https://xeniatralleroolivet.github.io/Proyecto-Web-Elisava/versiones-strava/cuaderno.html) · [Explorar las 46 versiones](https://xeniatralleroolivet.github.io/Proyecto-Web-Elisava/versiones-strava/)
+[Ver la versión actualizada](https://xeniatralleroolivet.github.io/Proyecto-Web-Elisava/versiones-strava/cuaderno.html) · [Explorar las 47 versiones](https://xeniatralleroolivet.github.io/Proyecto-Web-Elisava/versiones-strava/)
 
-El archivo reúne las copias recuperadas de esta conversación. Algunas ediciones iniciales de Experiencia se sobrescribieron y no están disponibles por separado. H02, H07 y H08 se reconstruyeron a partir de las copias y los scripts originales. La versión 2 conserva la composición del cuaderno y cambia Handwriting por CODE Bold.
+El archivo reúne las copias recuperadas de esta conversación. Algunas ediciones iniciales de Experiencia se sobrescribieron y no están disponibles por separado. H02, H07 y H08 se reconstruyeron a partir de las copias y los scripts originales. Las versiones 2 y 3 conservan la composición del cuaderno y utilizan CODE Bold y CODE Light, respectivamente.
 
 Los códigos E, H y C ordenan este catálogo. Para consultar las páginas sin GitHub Pages, descarga la carpeta y abre index.html en un navegador.
 
@@ -62,3 +62,4 @@ Los códigos E, H y C ordenan este catálogo. Para consultar las páginas sin Gi
 - [C18 · Cuaderno · revisión del 15 de diciembre](cuaderno.html)
 - [C19 · Versión 1 · original](version-1.html)
 - [C20 · Versión 2 · CODE Bold](version-2.html)
+- [C21 · Versión 3 · CODE Light](version-3.html)
