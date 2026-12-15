@@ -2,7 +2,7 @@
 
 **Xènia Trallero Olivet · Elisava**
 
-[Ver la versión actualizada](https://xeniatralleroolivet.github.io/Proyecto-Web-Elisava/versiones-strava/cuaderno.html) · [Explorar las 50 versiones](https://xeniatralleroolivet.github.io/Proyecto-Web-Elisava/versiones-strava/)
+[Ver la versión actualizada](https://xeniatralleroolivet.github.io/Proyecto-Web-Elisava/versiones-strava/cuaderno.html) · [Explorar las 51 versiones](https://xeniatralleroolivet.github.io/Proyecto-Web-Elisava/versiones-strava/)
 
 El archivo reúne las copias recuperadas de esta conversación. Algunas ediciones iniciales de Experiencia se sobrescribieron y no están disponibles por separado. H02, H07 y H08 se reconstruyeron a partir de las copias y los scripts originales. Las versiones 2 y 3 conservan la composición del cuaderno y utilizan CODE Bold y CODE Light, respectivamente.
 
@@ -66,3 +66,4 @@ Los códigos E, H y C ordenan este catálogo. Para consultar las páginas sin Gi
 - [C22 · Versión 4 · Tropical Avenue](version-4.html)
 - [C23 · Versión 5 · Antone DEMO](version-5.html)
 - [C24 · Versión 6 · Quitle](version-6.html)
+- [C25 · Versión 7 · Curvy](version-7.html)
