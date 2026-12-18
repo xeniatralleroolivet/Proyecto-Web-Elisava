@@ -669,7 +669,7 @@ body #ondas .map-info p,body #ondas .map-info .map-key,#ondas .map-info .map-key
  #cierre .rings canvas:first-child{inset:auto 23% 13% auto;width:17vw}
  #cierre .rings canvas:nth-child(2){inset:auto 6% 25% auto;width:12vw}
 }
-</style><style>body #puente .saying .mark:after,body #registro .mark:after{top:-.055em;left:48%;height:.105em;width:.039em;border-radius:0}</style></head>
+</style><style>body #puente .saying .mark:after,body #registro .mark:after{top:-.055em;left:48%;height:.105em;width:.039em;border-radius:0}</style><style>body #decision .spread{display:block;overflow-y:auto;padding-bottom:58px}#decisionQuiz{margin-top:var(--heading-gap);min-width:0;width:100%}</style></head>
 <body>
   <div id="progress" aria-hidden="true"></div>
   <header class="topbar">
@@ -679,7 +679,7 @@ body #ondas .map-info p,body #ondas .map-info .map-key,#ondas .map-info .map-key
   </header>
   <nav class="navoverlay" id="navOverlay" aria-label="Índice de secciones">
     <div class="eyebrow" style="margin-bottom:25px">Sigue el recorrido →</div>
-    <a href="#inicio">00 — El comienzo</a><a href="#ondas">01 — Mi ritmo</a><a href="#tesis">02 — Las tres capas</a><a href="#registro">03 — Calendario de entrenamientos</a><a href="#decision">04 — ¿Lo publicarías?</a><a href="#archivo">05 — Lo que no publicamos</a><a href="#cierre">Fin del recorrido</a>
+    <a href="#inicio">00 — El comienzo</a><a href="#ondas">01 — Mi ritmo</a><a href="#tesis">02 — Las tres capas</a><a href="#registro">03 — Calendario de entrenamientos</a><a href="#decision">04 — ¿Y si te estuvieran mirando?</a><a href="#archivo">05 — Lo que no publicamos</a><a href="#cierre">Fin del recorrido</a>
   </nav>
   <div class="side-index" aria-label="Navegación por capítulos"><a href="#inicio" aria-label="Inicio"></a><a href="#ondas" aria-label="Mi ritmo"></a><a href="#tesis" aria-label="Tres capas"></a><a href="#registro" aria-label="Registro"></a><a href="#decision" aria-label="Decisión"></a><a href="#archivo" aria-label="Archivo"></a><a href="#cierre" aria-label="Fin del recorrido"></a></div>
 
@@ -735,10 +735,7 @@ body #ondas .map-info p,body #ondas .map-info .map-key,#ondas .map-info .map-key
   </section>
   <section id="decision" class="chapter decision-section page-pad" data-chapter>
     <div class="max">
-      <div class="chapter-top reveal"><span class="eyebrow">[04 / 05] — Tu turno</span><span class="eyebrow">Una salida, dos miradas</span></div>
-      <h2 class="chapter-title reveal"><span class="pen"><span class="invert" aria-label="¿">?</span>Y SI TE</span><br><span class="stroke"><span class="pen">ESTUVIERAN</span></span><br><span class="pen">MIRANDO?</span></h2>
-      <div class="mirror-note"><p>Hasta ahora has visto mis entrenamientos. Elige qué crees que pasó en uno de ellos. Después te tocará decidir qué contarías tú.</p><span class="eyebrow">Tus respuestas se quedan aquí. Nada se publica.</span></div>
-<div class="mirror" id="decisionRight" aria-live="polite"></div></div></section>
+<div class="chapter-top"><span class="eyebrow">[04 / 05] — Tu turno</span><span class="eyebrow">Seis decisiones · Cuatro perfiles</span></div><div id="decisionQuiz"></div></div></section>
 
   <section id="archivo" class="chapter archivo-section page-pad" data-chapter>
     <div class="max">
@@ -1589,83 +1586,124 @@ refresh();if(location.hash)go(document.getElementById(location.hash.slice(1)),tr
   ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>scratchCanvas.addEventListener(ev,()=>{if(pressed)checkScratchCoverage();pressed=false}));
   $('#resetScratch').addEventListener('click',resetScratch);$('#revealScratch').addEventListener('click',revealScratch);let lastWidth=0;if('ResizeObserver' in window){const rs=new ResizeObserver(()=>{const w=scratchBoard.clientWidth+'x'+scratchBoard.clientHeight;if(w!==lastWidth){lastWidth=w;if(!scratchBoard.classList.contains("revealed"))resetScratch()}});rs.observe(scratchBoard)}
 
-  // Experiencia secuencial de publicación. Ninguna respuesta sale del navegador.
   (function(){
-const box=document.getElementById('decisionRight'),run=ACTIVIDADES[37];
-const names=['Mi salida','Al volver','Entre amistades','En público','La reacción','Tu decisión'];
-const guesses=['Habías planeado una salida corta.','Querías seguir y tuviste que parar.','Estabas probando un ritmo más rápido.','Con eso no puedo saberlo.'];
-const data=[run.distance+' km',run.pace,'Me paré porque me dolía la rodilla.'];
-let page=0,guess=0,edits=[[],[]],reaction=0;
-function draw(focus=false){
- box.replaceChildren();const notes=['Hasta ahora has visto mis entrenamientos. Elige qué crees que pasó en uno de ellos. Después te tocará decidir qué contarías tú.','Las cifras son las mismas que acabas de ver. Lo único que ha cambiado es lo que sabes de mí.','Ahora tú llevas el reloj. Puedes registrar algo sin compartirlo. ¿Qué te gustaría que supieran las personas que te conocen?','La salida sigue siendo la misma. Esta vez alguien podría verla sin saber nada de ti.','Antes de publicar, a veces ya imaginamos la respuesta. ¿Te ha pasado con esta salida?','Al principio intentaste interpretar mi salida con dos cifras. Ahora piensa en lo que otra persona podría deducir de la tuya.'];
- box.closest('#decision').querySelector('.mirror-note p').textContent=notes[page];
-
- function add(tag,txt='',cls='',parent=box){
- const el=document.createElement(tag);el.className=cls;el.textContent=txt;parent.append(el);return el}
- function go(n){page=n;draw(true)}
- function btn(txt,fn,cls=''){
- const el=add('button',txt,cls);el.type='button';el.onclick=fn;
- if(!cls||cls==='next')add('span','→','',el).setAttribute('aria-hidden','true');return el}
- const next=txt=>btn(txt,()=>go(page+1),'next');
- const crumb=add('div','','crumb');
- add('span',(page+1)+' / 6  ·  '+names[page],'eyebrow',crumb);
- const meter=add('div','','meter',crumb);names.forEach((v,i)=>add('i','',i<=page?'on':'',meter));
- function title(t){add('h3',t).tabIndex=-1}
- const desc=arr=>arr.length?arr.map(i=>data[i]).join(' · '):'Solo para mí';
- const dif=['la distancia','el ritmo','el motivo de la parada'].filter((_,i)=>edits[0].includes(i)!==edits[1].includes(i));
- if(page<2){
- const card=add('div','','entry');
- add('span',run.date+' · Carrera','eyebrow',card);
- add('div',data[0]+'   /   '+data[1],'numbers',card);
- if(page===1)add('p',run.story,'note',card)}
- if(page===0){
- title('¿Por qué crees que corrí '+run.distance+' km ese día?');
- guesses.forEach((v,i)=>btn(v,()=>{guess=i;go(1)}))
- }else if(page===1){
- title('Eso escribí al volver.');
- add('p','Tu primera impresión fue «'+guesses[guess]+'»','thought');
- add('p',guess===3?'Dejaste la pregunta abierta. ¿Qué habrías necesitado saber para hacerte una idea?':guess===1?'Intuiste que tuve que parar. ¿Qué podías saber del motivo mirando el ritmo?':'¿Qué te llevó a imaginar esa historia a partir de dos cifras?');
- add('p','Ahora imagina que te pasó a ti. Te dolía la rodilla y decidiste parar. Tu reloj ya ha guardado la actividad.');
- next('Elegir qué compartiría')
- }else if(page===2||page===3){
- const k=page-2,arr=edits[k];
- title(k?'¿Y si pudiera verlo cualquiera?':'¿Qué enseñarías a tus amistades?');
- add('p',k?'También lo verán personas que no te conocen. Puedes modificar tu selección anterior o mantenerla.':'Solo lo verán las personas con las que sueles correr. Marca lo que quieres que aparezca. Si no marcas nada, la salida será privada.');
- const buttons=data.map((v,i)=>btn(['Distancia','Ritmo','Motivo'][i]+' · '+v,()=>{const j=arr.indexOf(i);if(j<0)arr.push(i);else arr.splice(j,1);arr.sort();sync()},'pick'));
- const dots=buttons.map(b=>{const dot=add('span','','dot',b);dot.setAttribute('aria-hidden','true');b.prepend(dot);return dot});
- const submit=btn(' ',()=>{if(!k)edits[1]=arr.slice();go(page+1)},'next');
- function sync(){
- buttons.forEach((b,i)=>{const on=arr.includes(i);b.setAttribute('aria-pressed',String(on));dots[i].textContent=on?'✓':''});
- submit.firstChild.textContent=arr.length?(k?'Conservar esta selección':'Probar con un perfil público'):'Guardarlo solo para mí'}
- sync();
- }else if(page===4){
- const seen=edits[1].length?1:0,shared=edits[seen];
- title(shared.length?'¿Qué reacción esperabas?':'¿Qué te aportó guardarlo para ti?');
- if(shared.length){
- add('p','Imagina que compartes esto '+(seen?'en público':'con tus amistades')+'.');
- add('div',desc(shared),'entry');
- add('p','¿Cuál de estas dos respuestas te haría sentir mejor?');
- ['18 kudos y ningún comentario.',shared.includes(2)?'Un mensaje que dice «¿Cómo va la rodilla?»':'Un mensaje que dice «¿Cómo te has sentido hoy?»','Me daría igual la reacción.','Preferiría que nadie reaccionara.'].forEach((v,i)=>btn(v,()=>{reaction=i;go(5)}))
- }else{
- add('p','Has guardado la actividad en ambos casos. Si nadie pudiera opinar, ¿seguirías haciendo lo mismo?');
- ['Sí, la guardo como recuerdo personal.','Quizá entonces sí la compartiría.','No lo tengo claro.'].forEach((v,i)=>btn(v,()=>{reaction=i;go(5)}))}
- }else{
- const shared=edits.some(a=>a.length);
- title('La salida fue la misma. ¿Qué cambió?');
- const pair=add('div','','compare');['Amistades','Público'].forEach((v,i)=>{const col=add('div','','',pair);add('span',v,'eyebrow accent',col);add('p',desc(edits[i]),'',col)});
- add('p',dif.length?'Al cambiar de público cambiaste lo que contabas sobre '+dif.join(' y ')+'. ¿En quién pensaste al hacerlo?':shared?'Elegiste mostrar lo mismo a ambos grupos. ¿Había alguien en particular a quien querías que le llegara?':'En ambos casos preferiste guardar la salida. ¿Qué querías recordar de ese día?','thought');
- add('p',(shared?['Si los kudos fueran invisibles, ¿seguirías queriendo publicar lo mismo?','¿De quién te habría gustado recibir ese mensaje?','Si nadie pudiera reaccionar, ¿qué te seguiría aportando compartirlo?','¿Qué diferencia hay para ti entre que te vean y que te respondan?']:['¿Qué parte de tu experiencia perderías si solo conservaras las cifras?','¿Qué comentario imaginaste antes de decidir que era mejor no publicarlo?','¿Qué necesitarías para sentirte a gusto compartiéndolo?'])[reaction],'accent');
- if(edits[1].length&&!edits[1].includes(2))add('p','Quien vea tu publicación tampoco sabrá por qué paraste. ¿Qué crees que imaginará?');
- btn('Ir al archivo colectivo',()=>window.goPanel(document.querySelector('#archivo .spread')),'next');
- btn('Probar otra vez',()=>{edits=[[],[]];go(0)},'back')}
- if(page)btn('← Volver',()=>go(page-1),'back');
- if(focus){
- box.querySelector('h3').focus({preventScroll:true});
- const panel=box.closest('.spread');
- panel.scrollTop=Math.min(panel.scrollHeight-panel.clientHeight,Math.max(0,box.offsetTop-68))}
+const host=document.getElementById('decisionQuiz'),root=host.attachShadow({mode:'open'});
+root.innerHTML="<style>:host{--paper:#f3f0ea;--ink:#221f1c;--pink:#ac394d;--blue:#2a72ae;--green:#397d57;--orange:#d46a34;--yellow:#d6a021;--violet:#34335f}\n*{box-sizing:border-box}html{background:var(--paper);color:var(--ink)}body{margin:0;font:300 17px Elisava,Arial,sans-serif;font-variation-settings:\"FLWW\" 0,\"ital\" 0}button,a{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:6px}button:disabled{cursor:default}a{text-decoration:none}button{border:0;background:none}h1,h2,p{margin:0}\nmain{width:min(1480px,100%);margin:auto;padding:22px clamp(22px,6vw,92px) 25px}.mast{display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:14px;padding-bottom:22px}.mast a{border-bottom:1px solid currentColor}.headline{display:grid;grid-template-columns:1.55fr 1fr;gap:48px;align-items:end}.headline h1{font-family:Curvy,Elisava,Arial,sans-serif;font-size:clamp(43px,6vw,94px);font-weight:400;line-height:1.04;letter-spacing:.025em}.headline h1 span{display:inline-block}.headline h1 .invert{transform:rotate(180deg)}.pink{color:var(--pink)}.headline p{max-width:390px;font-size:clamp(16px,1.35vw,22px);line-height:1.4;padding-bottom:5px}\n.workspace{margin-top:30px;border-top:1px solid #221f1c30}.current{display:grid;grid-template-columns:140px 1fr auto;align-items:start;gap:24px;padding-top:24px;min-height:110px}.kicker{font:300 12px Elisava,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding-top:6px}.question{font-size:clamp(22px,2.4vw,36px);line-height:1.2;font-weight:300;max-width:850px;outline:none}.control{display:flex;gap:18px;white-space:nowrap;align-items:center}.control button{font-size:13px;border-bottom:1px solid;padding:4px 0}.control button:disabled{opacity:.3}.map-shell{position:relative;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:#b9afa0 transparent;scrollbar-width:thin;margin-inline:-10px;mask-image:linear-gradient(to right,transparent,#000 12px,#000 calc(100% - 12px),transparent);padding-bottom:8px}.map{position:relative;min-width:100%;height:315px;transition:width .5s ease}.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.node{position:absolute;width:162px;display:flex;align-items:center;flex-direction:column;justify-content:flex-start;transform:translate(-50%,-40px);padding:0 3px;text-align:center;gap:5px;line-height:1.15;transition:opacity .35s ease}.node canvas{display:block;width:80px;height:80px;transition:transform .28s,filter .28s;flex:none}.node .label{font-size:14px;max-width:156px;line-height:1.2;margin:0}.node.active{z-index:3;cursor:pointer}.node.active canvas{width:93px;height:93px;margin-top:-6px;margin-bottom:-7px}.node.active .label{font-size:15px}.node.active:hover canvas,.node.active:focus-visible canvas{transform:scale(1.09)}.node.active:hover .label{text-decoration:underline;text-underline-offset:3px}.node.faded{opacity:.34;pointer-events:none}.node.chosen .label{font-weight:500}.node.start{width:100px}.node.start canvas{width:65px;height:65px;margin-top:8px;margin-bottom:7px}.node.result{transform:translate(-50%,-24px);width:190px;display:flex;flex-direction:row;align-items:center;text-align:left;gap:3px}.node.result canvas{width:48px;height:48px}.node.result .label{font-size:13px}.node.result.chosen canvas{width:58px;height:58px;margin-left:-5px}.node.result.chosen .label{font-weight:500}\n.node.appear{animation:appear .5s both}.result-panel{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center;margin:15px 0 24px}.result-panel[hidden]{display:none}.fingerprint{width:132px;height:132px;display:block}.result-copy h2{font-family:Curvy,Elisava,Arial,sans-serif;font-weight:400;font-size:clamp(28px,3.8vw,52px);line-height:1.08;margin-bottom:8px;text-transform:uppercase}.result-copy p{font-size:18px;max-width:780px;line-height:1.35}.result-copy .reflection{font-size:clamp(20px,2.1vw,30px);margin-top:12px;line-height:1.2;color:var(--pink)}\n.footer{display:flex;justify-content:space-between;align-items:center;gap:22px;font-size:12px;border-top:1px solid #221f1c30;padding-top:13px}.footer .hint{font-size:14px}.footer .privacy{opacity:.7}.progress{display:flex;align-items:center;gap:4px;margin-top:9px}.progress i{height:3px;width:13px;border-radius:4px;background:#d6d1c9}.progress .done{background:var(--blue)}.progress .here{background:var(--pink)}.result-tag{font-size:12px;text-transform:uppercase;letter-spacing:.06em}.mobile-only{display:none}\n@keyframes appear{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}\n@media(min-width:1000px){.map-shell{margin-top:9px}}\n@media(max-width:750px){main{padding:18px 22px 24px}.mast{font-size:11px;padding-bottom:18px}.headline{grid-template-columns:1fr;gap:14px}.headline h1{font-size:clamp(37px,9vw,67px)}.headline p{font-size:16px;max-width:480px}.workspace{margin-top:23px}.current{grid-template-columns:1fr auto;gap:12px;min-height:128px;padding-top:16px}.current .kicker{grid-column:1;grid-row:1;padding-top:4px}.question{grid-column:1/-1;grid-row:2;font-size:23px;min-height:60px}.control{grid-column:2;grid-row:1;gap:12px}.node{width:150px}.node .label{font-size:14px;max-width:145px}.node.active .label{font-size:15px}.map{height:305px}.footer{align-items:flex-start;flex-direction:column;gap:7px}.result-panel{grid-template-columns:80px 1fr;gap:12px}.fingerprint{width:80px;height:80px}.result-copy h2{font-size:27px}.result-copy p{font-size:16px}.result-copy .reflection{font-size:21px}.mobile-only{display:inline}}\n@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}\n:host{display:block;color:var(--ink);font:300 16px/1.35 Elisava,Arial,sans-serif}\n.workspace{margin:0;border:none;display:grid;grid-template-columns:42% 1fr;column-gap:4%;align-items:start}\n.headline{display:block}\n.headline h1{font-size:min(54pt,5.25vw,8.35vh);line-height:1.05}\n.current{display:flex;flex-direction:column;gap:12px;padding:0;min-height:0}\n.kicker{display:flex;gap:18px;align-items:center;padding-top:0}\n.progress{margin:0}\n.question{font-size:clamp(22px,min(2.15vw,3.8vh),36px);text-wrap:balance;min-height:3.6em}\n.control{gap:20px;align-items:center}\n.control button{font-size:14px}\n.map-shell,.footer,.result-panel{grid-column:1/-1;width:100%;margin-inline:0;min-width:0}\n.map-shell{margin-top:clamp(6px,2vh,28px);padding-bottom:4px;overscroll-behavior-x:auto}\n.map{min-width:0;margin-inline:auto;transition:none;height:328px}\n.node.active .label{font-size:16px}\n.footer{margin:0;padding:12px 0;align-items:center}\n.hint{max-width:62ch}\n.result-panel{margin:8px 0;grid-template-columns:clamp(80px,10vw,144px) 1fr}\n.fingerprint{width:100%;height:auto}\n.result-copy h2{font-size:clamp(30px,3.25vw,52px)}\n.result-copy p{font-size:16px;max-width:85ch}\n.result-copy .reflection{font-size:clamp(18px,1.55vw,26px);margin-top:8px}\n.workspace.finished .headline,.finished .question{display:none}\n.finished .current{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}\n#continue{color:#883147;border-bottom:1px solid;white-space:nowrap;padding:6px 0;font-size:16px}\n[hidden]{display:none!important}\n@media(max-width:850px){\n.workspace{display:block}.headline h1{font-size:clamp(24px,6.6vw,42px)}.headline br{display:none}\n.current{margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:12px}\n.control{gap:12px}.question{font-size:21px;min-height:0}.kicker{display:block;font-size:10px}.progress{margin-top:5px}\n.footer{align-items:flex-start;gap:9px}.map-shell{margin-top:8px}\n.result-panel{grid-template-columns:1fr;position:relative;margin:18px 0 0}.fingerprint{position:absolute;width:60px;top:0;right:0}\n.result-copy h2{font-size:26px;padding-right:66px;min-height:56px;display:flex;align-items:center}\n.finished .footer{flex-direction:column-reverse}\n}\n\n.result-copy h2{outline:none}.acute{position:relative;display:inline-block}.acute:after{content:'';position:absolute;top:-.055em;left:48%;height:.115em;width:.036em;transform:rotate(36deg);background:currentColor}\n.node.result{transform:translate(-24px,-50%);width:176px}\n.node.result.chosen canvas{margin-right:-5px}\n.map-shell{margin-top:5px}\n.footer{padding:9px 0 0}\n.node.active:hover canvas{transform:scale(1.05)}\n@media(max-height:740px) and (min-width:851px){.headline h1{font-size:min(4.5vw,7.3vh)}.question{font-size:min(2vw,3.5vh)}.current{gap:7px}.result-copy p{font-size:15px}.result-copy h2{font-size:30px}.result-panel{margin:4px 0}.map-shell{margin-top:0}}\n</style><section class=\"workspace\" aria-label=\"Mapa de decisiones\"><header class=\"headline\"><h1><span><span class=\"invert\" aria-label=\"¿\">?</span>Y SI TE</span> <br><span class=\"pink\">ESTUVIERAN</span> <br><span>MIRANDO?</span></h1></header>\n<div class=\"current\"><div class=\"kicker\"><span id=\"step\"></span><div class=\"progress\" id=\"progress\" aria-hidden=\"true\"></div></div><h2 class=\"question\" id=\"question\" tabindex=\"-1\" aria-live=\"polite\"></h2><div class=\"control\"><button id=\"back\" type=\"button\">← Atrás</button><button id=\"reset\" type=\"button\">Reiniciar ↺</button></div></div>\n<div class=\"result-panel\" id=\"result\" hidden><canvas class=\"fingerprint\" id=\"fingerprint\" aria-hidden=\"true\"></canvas><div class=\"result-copy\"><h2 id=\"profileTitle\"></h2><p id=\"profileStory\"></p><p class=\"reflection\" id=\"profileQuestion\"></p></div></div>\n<div class=\"map-shell\" id=\"shell\" aria-label=\"Tu recorrido\"><div class=\"map\" id=\"map\"><canvas class=\"lines\" id=\"lines\" aria-hidden=\"true\"></canvas><div id=\"nodes\"></div></div></div>\n<div class=\"footer\"><p id=\"hint\" class=\"hint\"></p><p id=\"privacy\" class=\"privacy\">Tus respuestas se quedan aquí. Nada se publica.</p><button id=\"continue\" type=\"button\" hidden>Ir al archivo colectivo →</button></div></section>";
+'use strict';
+const $=s=>root.querySelector(s),map=$('#map'),shell=$('#shell'),nodes=$('#nodes'),lines=$('#lines');
+const COLORS={mirada:'#d46a34',propia:'#2a72ae',datos:'#34335f',vivencia:'#397d57',origin:'#d6a021'};
+const questions=[
+  [{q:'Si nadie pudiera ver tus entrenamientos, ¿seguirías registrándolos de la misma manera?',a:['Perdería parte de la motivación.','Sí. Lo hago principalmente para mí.']}],
+  [{q:'¿Qué te gustaría que los demás vieran de tu salida?',a:['El ritmo, la distancia y mis mejores marcas.','Lo que he vivido durante el recorrido.']},{q:'Cuando vuelvas a mirar un entrenamiento, ¿qué te gustaría recordar?',a:['Mis cifras y cómo he progresado.','Cómo me sentí mientras corría.']}],
+  [{q:'Hoy has ido mucho más lento de lo habitual. ¿Qué te preocupa más?',a:['La impresión que pueda causar mi ritmo.','Entender qué me pasó y aprender de ello.']},{q:'Compartes que hoy no has disfrutado y nadie responde. ¿Cómo te sentirías?',a:['Me habría gustado que alguien reaccionara.','Me basta con haberlo contado como fue.']}],
+  [{q:'Has conseguido tu mejor marca, pero no has disfrutado nada. ¿Qué contarías primero?',a:['El tiempo que he conseguido.','La experiencia, aunque no haya sido buena.']},{q:'Has conseguido tu mejor marca, pero la salida ha sido muy dura. ¿Qué anotarías primero?',a:['La marca que he conseguido.','Cómo he vivido el esfuerzo.']}],
+  [{q:'Tu actividad ha recibido muchos menos kudos de lo habitual. ¿Cambiaría cómo la valoras?',a:['Sí, la reacción de los demás influye en mí.','No, lo que he hecho sigue siendo lo mismo.']},{q:'¿Qué te motivaría más antes de tu próxima salida?',a:['Compartir el reto y recibir apoyo.','Hacerlo por mi propia satisfacción.']}],
+  [{q:'Has tenido que detenerte a mitad de una carrera. ¿Qué querrías que quedara de ese día?',a:['La distancia y el ritmo que logré hacer.','La explicación de por qué tuve que parar.']},{q:'Solo puedes conservar una parte de todos tus entrenamientos. ¿Con cuál te quedas?',a:['El registro de tiempos y distancias.','Las historias, emociones y recuerdos.']}]
+];
+const profiles=[
+ {name:'EL ESCAPARATE',short:'Escaparate',color:'#d46a34',story:'En este recorrido has dado más peso a la imagen que proyectas y a lo que dicen tus estadísticas. Tus marcas pueden convertirse en una forma de reconocimiento, aunque a veces lo que sientes quede fuera de lo que muestras.',reflection:'¿Entrenas para mejorar o para demostrar que mejoras?'},
+ {name:'LA BÚSQUEDA DE CONEXIÓN',short:'Conexión',color:'#d6a021',story:'Te importa compartir lo que vives y sentir que alguien está al otro lado. Las respuestas de tu comunidad pueden darte compañía y motivación, aunque también influyan en cómo interpretas tu propia experiencia.',reflection:'¿Qué cambiaría si nadie reaccionara?'},
+ {name:'EL PROGRESO PERSONAL',short:'Progreso personal',color:'#2a72ae',story:'En tus decisiones predomina la necesidad de observar tu evolución. Las cifras te ayudan a conocerte, a marcarte objetivos y a recordar cuánto has avanzado, incluso si nadie más puede verlas.',reflection:'¿Qué parte de tu progreso no aparece en los números?'},
+ {name:'LA MIRADA HONESTA',short:'Mirada honesta',color:'#397d57',story:'En este recorrido has priorizado lo que realmente has vivido. Las cifras no son lo único que da valor a una salida: también tienen sitio el cansancio, la frustración y las alegrías que no se pueden medir.',reflection:'Compartir no tiene por qué significar demostrar.'}
+];
+let history=[],seed=29;
+const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+function paint(canvas,color,index){
+ seed=78+index*199;
+ const g=canvas.getContext('2d');canvas.width=canvas.height=240;g.translate(120,120);
+ const phase=rand()*6.28,turn=rand()*6.28;
+ function wash(radius,tone,opacity,width=0){
+  const ox=(rand()-.5)*8,oy=(rand()-.5)*8;
+  g.beginPath();
+  const drift=rand()*6;
+  for(let j=0;j<=110;j++){
+   const a=j/110*2*Math.PI;
+   const r=radius*(1+.055*Math.sin(3*a+phase)+.034*Math.cos(5*a+turn)+.027*Math.sin(9*a+drift)+.036*(rand()-.5));
+   g.lineTo(ox+r*Math.cos(a),oy+r*Math.sin(a));
+  }
+  g.closePath();g.globalAlpha=opacity;
+  if(width){g.strokeStyle=tone;g.lineWidth=width;g.stroke()}else{g.fillStyle=tone;g.fill()}
+ }
+ for(let i=0;i<8;i++)wash(87+rand()*12,color,.067);
+ wash(93,color,.26,1);wash(78,color,.15);
+ for(let i=0;i<9;i++)wash(56+rand()*19,color,.145);
+ wash(62,'#312a20',.55,1.35);
+ for(let j=0;j<3;j++){wash(49-12*j,j%2?'#fff9d8':'#3e2d27',.53,1.5+rand())}
+ wash(29,color,.35);wash(15,'#44352e',.58,1.3);
+ for(let i=0;i<4100;i++){
+   const a=rand()*6.283,r=96*Math.sqrt(rand());g.globalAlpha=.04+rand()*.16;
+   g.fillStyle=rand()>.5?'#120c00':'#fff9ed';g.fillRect(r*Math.cos(a),r*Math.sin(a),1+rand()*2,1+rand()*2);
+ }
+ wash(6,'#fff9ea',.98)
 }
-draw()
+function getQuestion(i,h){return questions[i][i===0?0:h[i-1]]}
+function answerColor(i,j){return COLORS[i%2===0?(j?'propia':'mirada'):(j?'vivencia':'datos')]}
+function classify(h){const external=[0,2,4].filter(i=>h[i]===0).length>=2,metric=[1,3,5].filter(i=>h[i]===0).length>=2;return (external?0:2)+(metric?0:1)}
+function makeNode(opts){
+ let n=document.createElement(opts.click?'button':'div');if(opts.click)n.type='button';
+ n.className='node '+opts.cls;n.style.left=opts.x+'px';n.style.top=opts.y+'px';
+ const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');paint(c,opts.color,opts.seed);
+ const label=document.createElement('span');label.className='label';label.textContent=opts.label;
+ n.append(c,label);if(opts.click){n.onclick=opts.click;n.setAttribute('aria-label',opts.label)}
+ nodes.append(n);return n
+}
+function drawEdge(g,a,b,color,alpha,width,dashed=false){
+ g.save();g.globalAlpha=alpha;g.strokeStyle=color;g.lineWidth=width;g.lineCap='round';if(dashed)g.setLineDash([2.5,5]);
+ const dx=b.x-a.x,dy=b.y-a.y;
+ g.beginPath();g.moveTo(a.x,a.y);g.bezierCurveTo(a.x+dx*.45,a.y+dy*.06+3,b.x-dx*.37,b.y-dy*.04-2,b.x,b.y);g.stroke();g.restore()
+}
+const pos=(i,j)=>({x:225+185*i,y:j===0?61+((i%3)*7):205-((i%3)*6)});
+const start={x:65,y:134};let drawId=0;
+function render(mode='init'){
+ const step=history.length,finished=step===6,index=finished?classify(history):-1,activeStep=Math.min(step,5);
+ $('#step').textContent=finished?'Tu recorrido':'Decisión '+(step+1)+' de 6';
+ $('#progress').replaceChildren(...Array.from({length:6},(_,i)=>{const e=document.createElement('i');e.className=i<step?'done':i===step?'here':'';return e}));
+ $('#back').disabled=!step;$('#reset').disabled=!step;
+ $('#question').textContent=finished?'Tu manera de compartir, según este recorrido.':getQuestion(step,history).q;
+ $('#result').hidden=!finished;
+$('.workspace').classList.toggle('finished',finished);
+$('#continue').hidden=!finished;$('#privacy').hidden=finished;
+$('#profileTitle').tabIndex=-1;
+$('#profileTitle').setAttribute('aria-live','polite');
+ $('#hint').textContent=finished?'Este resultado es una invitación a reflexionar, no una etiqueta fija.':step===0?'Elige un círculo en cada paso para descubrir tu perfil.':'Cada elección transforma tu recorrido. Pulsa otro círculo para continuar.';
+ if(finished){const p=profiles[index];const title=$('#profileTitle');title.replaceChildren(); title.setAttribute('aria-label',p.name);
+ for(const ch of p.name){if('ÚÓ'.includes(ch)){const letter=document.createElement('span');letter.className='acute';letter.textContent=ch==='Ú'?'U':'O';title.append(letter)}else title.append(ch)}$('#profileTitle').style.color=p.color;$('#profileStory').textContent=p.story;$('#profileQuestion').textContent=p.reflection;const c=$('#fingerprint');paint(c,p.color,207);const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);history.forEach((v,i)=>{const tmp=document.createElement('canvas');paint(tmp,answerColor(i,v),72+i*3+v);g.globalAlpha=.12;g.drawImage(tmp,0,0)});g.globalAlpha=1}
+ const desired=finished?1564:pos(activeStep,0).x+96;const width=Math.max(330,desired);map.style.width=width+'px';
+ nodes.replaceChildren();
+ const edges=[];
+ makeNode({...start,cls:'start',color:COLORS.origin,seed:10,label:'Tu salida'});
+ for(let i=0;i<=activeStep;i++){
+   const parent=i===0?start:pos(i-1,history[i-1]),q=getQuestion(i,history);
+   for(let j=0;j<2;j++){
+    const p=pos(i,j),selected=i<step&&history[i]===j,active=i===step&&!finished,color=answerColor(i,j);
+    edges.push({a:parent,b:p,color:selected?color:'#6e6860',alpha:selected?.93:active?.49:.27,width:selected?1.8:1,dashed:!selected});
+    makeNode({...p,cls:active?'active'+(mode==='next'?' appear':''):selected?'chosen':'faded',color,seed:20+i*7+j,label:q.a[j],click:active?()=>{history.push(j);render('next')}:null});
+   }
+ }
+ if(finished){
+  const parent=pos(5,history[5]);
+  profiles.forEach((p,i)=>{const point={x:1375,y:38+i*77},selected=i===index;edges.push({a:parent,b:point,color:selected?p.color:'#6e6860',alpha:selected?.95:.2,width:selected?2:1,dashed:!selected});makeNode({...point,cls:'result '+(selected?'chosen':'faded'),color:p.color,seed:90+i,label:p.short})});
+ }
+ const dpr=Math.min(devicePixelRatio||1,2),height=map.clientHeight;
+ lines.width=Math.round(width*dpr);lines.height=Math.round(height*dpr);
+ const g=lines.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+ const id=++drawId,animate=mode==='next'&&!matchMedia('(prefers-reduced-motion:reduce)').matches,begin=performance.now();
+ function frame(now){if(id!==drawId)return;g.clearRect(0,0,width,height);const t=animate?Math.min(1,(now-begin)/480):1;edges.forEach(e=>{if(animate&&e.b.x>=pos(activeStep,0).x){g.save();g.beginPath();g.rect(0,0,e.a.x+(e.b.x-e.a.x)*t+2,height);g.clip();drawEdge(g,e.a,e.b,e.color,e.alpha,e.width,e.dashed);g.restore()}else drawEdge(g,e.a,e.b,e.color,e.alpha,e.width,e.dashed)});if(t<1)requestAnimationFrame(frame)}
+ requestAnimationFrame(frame);
+ const target=finished?1375:pos(activeStep,0).x;
+ {requestAnimationFrame(()=>{shell.scrollTo({left:Math.max(0,target-shell.clientWidth*.53),behavior:mode==='init'||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(mode!=='resize'&&id===drawId)$(finished?'#profileTitle':'#question').focus({preventScroll:true});if(!finished&&mode==='next'&&innerWidth<851)host.closest('.spread').scrollTop=0;if(finished&&mode==='next')host.closest('.spread').scrollTop=0;})}
+}
+$('#back').onclick=()=>{if(history.length){history.pop();render('back')}};
+$('#reset').onclick=()=>{history=[];render('init');$('#question').focus({preventScroll:true})};
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>render('resize'),130)});
+render();
+$('#continue').onclick=()=>window.goPanel(document.querySelector('#archivo .spread'));
+shell.addEventListener('wheel',e=>{
+ if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)||e.ctrlKey)return;
+ if(e.deltaX>0?shell.scrollLeft+shell.clientWidth<shell.scrollWidth-1:shell.scrollLeft>0)e.stopPropagation();
+},{passive:true});
 })();
+
 
 
 
